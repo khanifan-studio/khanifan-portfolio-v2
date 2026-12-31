@@ -1,0 +1,10 @@
+.step { padding-top: clamp(4rem, 9vw, 7rem); }
+.step > p { margin-top: .9rem; max-width: 56ch; }
+.step ol { list-style: none; padding: 0; margin: 2.25rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 2.75rem 2rem; }
+.step img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: 10px; border: 1px solid #d5d9e6; }
+.step h3 { font-size: 1.35rem; line-height: 1.2; margin-top: 1rem; }
+.step a:hover h3 { color: var(--rug); }
+.step li p { margin-top: .5rem; font-size: 1rem; color: var(--soft); }
+.step small { display: block; margin-top: .4rem; font-size: .9375rem; font-weight: 600; }
+.start { padding-top: clamp(5rem, 11vw, 9rem); }
+.start p { margin: 1.1rem 0 1.4rem; max-width: 50ch; font-size: 1.25rem; }

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import Nav from "@/components/site/Nav";
 import "./home.css";
 
 const work = [
@@ -25,19 +26,9 @@ const work = [
 
 export default function Home() {
     return (
-        <div className="night">
+        <div className="home">
             <header className="top">
-                <nav aria-label="Main">
-                    <Link href="/" className="me">
-                        Khanifan
-                    </Link>
-                    <span>
-                        <a href="#work">Work</a>
-                        <a href="#writing">Writing</a>
-                        <Link href="/about">About</Link>
-                        <a href="mailto:khanifan.mail@gmail.com">Email</a>
-                    </span>
-                </nav>
+                <Nav night />
                 <div className="say">
                     <h1>I build AI. Then I check if it lies.</h1>
                     <p>
@@ -108,15 +99,6 @@ export default function Home() {
                     </div>
                 </section>
             </main>
-
-            <footer>
-                <a href="mailto:khanifan.mail@gmail.com">khanifan.mail@gmail.com</a>
-                <span>
-                    <a href="https://github.com/khanifan-studio">GitHub</a>
-                    <a href="https://www.linkedin.com/in/khanifan-khanifan-5a4b23264/">LinkedIn</a>
-                    <a href="https://www.tiktok.com/@khanifannnn">TikTok</a>
-                </span>
-            </footer>
         </div>
     );
 }
