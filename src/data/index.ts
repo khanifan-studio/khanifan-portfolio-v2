@@ -2,6 +2,20 @@ import { Certification, Project, SkillGroup, WorkExperience } from "@/types";
 
 export const projects: Project[] = [
     {
+        slug: "khanifan-lab",
+        title: "KHANIFAN LAB",
+        role: "Creator",
+        organization: "Private project",
+        period: "December 2026 – Present",
+        domain: "ai-product",
+        summary: "A 3D office where AI agents turn World Bank data into short videos, with a check that stops wrong numbers.",
+        description:
+            "A private system that I created for myself. Its agents make data videos about Indonesia. Finder downloads real numbers from the World Bank and suggests topics. Analyst calculates the facts with Python, not with AI. Writer lets Gemini write the script, and code checks every number in it. Voice records it, and Render films my 3D character presenting it. Nothing is posted until I approve it.\n\nThe hardest part is making it automatic without letting it lie. I planted 20 wrong sentences: the first check caught 10. It found every invented number, but it missed real numbers used for the wrong country or year. I then added checks for that. A new test with sentences the code has never seen is next.",
+        skills: ["AI Agents", "Python", "Gemini API", "Three.js", "Next.js", "Supabase"],
+        github_url: null,
+        featured: true,
+    },
+    {
         slug: "kulink",
         title: "Kulink",
         role: "Chief Technology Officer (CTO)",
@@ -118,33 +132,6 @@ export const projects: Project[] = [
         featured: false,
     },
 ];
-
-const skillGrowthOrder = [
-    { slug: "student-performance-classification", label: "Student Perf.\n(May '25)" },
-    { slug: "marketing-dashboard-funnel-prediction", label: "Marketing\n(Jun '25)" },
-    { slug: "early-warning-medical-project", label: "Early Warning\n(Sep '25)" },
-    { slug: "ship-operation-systems", label: "Ship Ops\n(Oct '25)" },
-    { slug: "smart-traffic-management-system", label: "Smart Traffic\n(Jan '26)" },
-];
-
-export const skillGrowthData: { labels: string[]; data: number[] } = (() => {
-    const uniqueSkills = new Set<string>();
-    const data = skillGrowthOrder.map(({ slug }) => {
-        const project = projects.find(project => project.slug === slug);
-        if (!project) {
-            throw new Error(`Skill growth project not found: ${slug}`);
-        }
-        project.skills.forEach(skill => uniqueSkills.add(skill));
-        return uniqueSkills.size;
-    });
-
-    return {
-        labels: skillGrowthOrder.map(({ label }) => label),
-        data,
-    };
-})();
-
-export const featuredProjects = projects.filter(p => p.featured);
 
 export const skillGroups: SkillGroup[] = [
     {
@@ -528,23 +515,5 @@ export const workExperiences: WorkExperience[] = [
             "Sales Monitoring",
             "Customer Interaction",
         ],
-    },
-];
-
-export const currentlyBuilding = [
-    {
-        title: "Building a Software House",
-        status: "In Progress",
-        desc: "Working toward a vision of making technology adoption more accessible and equitable.",
-    },
-    {
-        title: "AI Development",
-        status: "Learning",
-        desc: "Going deeper into AI development, from fundamentals to real-world application.",
-    },
-    {
-        title: "MLOps Fundamentals",
-        status: "Queued Up",
-        desc: "Model versioning, monitoring, and CI/CD pipelines for ML — next area I'm diving into.",
     },
 ];

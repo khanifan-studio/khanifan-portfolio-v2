@@ -8,7 +8,6 @@ Live site: https://khanifan.my.id
 
 - Next.js
 - React
-- Chart.js
 - Lucide React
 - Tailwind CSS
 
@@ -32,7 +31,7 @@ npm run lint
 
 ## Updating Content
 
-Portfolio content lives in `src/data/index.ts`, including projects, skills, certifications, work experiences, and skill growth data. Type definitions are in `src/types/index.ts`.
+Portfolio content lives in `src/data/index.ts`, including projects, skills, certifications, and work experiences. Type definitions are in `src/types/index.ts`.
 
 ## Environment Variables
 
