@@ -77,9 +77,9 @@ const timeline = [
     },
     {
         year: "Oct 2026",
-        title: "Graduated with a final GPA of 3.49",
+        title: "Completed my degree with a final GPA of 3.49",
         before: "Through most of this, I was still a student first and an engineer second.",
-        after: "I finished my degree with a final GPA of 3.49, but the bigger shift was in priorities, not the number itself. Every project on this timeline happened alongside coursework, not instead of it, which meant a lot of late nights balancing both. Now that the degree is done, I'm putting full focus into the software house and treating AI engineering as an actual career to build, not a student project with a deadline attached to it.",
+        after: "I finished my degree with a final GPA of 3.49, but the bigger shift was in priorities, not the number itself. Every project on this timeline happened alongside coursework, not instead of it, which meant a lot of late nights balancing both. Now that the degree is done, I work as an AI programmer, and I start my master's in January 2027. AI engineering is a career I'm building now, not a student project with a deadline.",
     },
 ];
 
