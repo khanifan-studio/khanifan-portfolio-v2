@@ -47,7 +47,7 @@ const timeline = [
         title: "Student Performance Classification, first ML project",
         image: "/images/journey/2025-05.png",
         before: "I had the fundamentals, but no proof I could apply them to an actual problem end to end.",
-        after: "This was my first machine learning project, built to predict student academic performance and recommend tailored learning paths. I handled the full pipeline myself: cleaning the dataset, encoding categorical features with One-Hot Encoding, scaling numeric features with MinMax Scaling, and training a classification model in Scikit-learn. It reached 90% accuracy, but the number mattered less than the process. It was the first time I went from a raw dataset to a working model without a course structure telling me what step came next.",
+        after: "This was my first machine learning project, built to predict student academic performance and recommend tailored learning paths. I handled the full pipeline myself: cleaning the dataset, encoding categorical features with One-Hot Encoding, scaling numeric features with MinMax Scaling, and training a classification model in Scikit-learn. It reported 90% accuracy, but a later review found data leakage: the scores that decide the grade were among the inputs. That lesson mattered more than the number. It was the first time I went from a raw dataset to a working model without a course structure telling me what step came next.",
     },
     {
         year: "Jun 2025",
