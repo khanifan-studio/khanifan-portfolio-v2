@@ -10,7 +10,7 @@ export const projects: Project[] = [
         domain: "ai-product",
         summary: "A 3D office where AI agents turn World Bank data into short videos, with a check that stops wrong numbers.",
         description:
-            "A private system that I created for myself. Its agents make data videos about Indonesia. Finder downloads real numbers from the World Bank and suggests topics. Analyst calculates the facts with Python, not with AI. Writer lets Gemini write the script, and code checks every number in it. Voice records it, and Render films my 3D character presenting it. Nothing is posted until I approve it.\n\nThe hardest part is making it automatic without letting it lie. I planted 20 wrong sentences: the first check caught 10. It found every invented number, but it missed real numbers used for the wrong country or year. I then added checks for that. A new test with sentences the code has never seen is next.",
+            "A private system that I created for myself. Its agents make data videos about Indonesia. Finder downloads real numbers from the World Bank and suggests topics. Analyst calculates the facts with Python, not with AI. Writer lets Gemini write the script, and code checks every number in it. Voice records it, and Render films my 3D character presenting it. Nothing is posted until I approve it.\n\nThe hardest part is making it automatic without letting it lie. In a test with 20 wrong sentences, the first check caught 10. It found every invented number, but it missed real numbers used for the wrong country or year. I then added checks for that. A new test with sentences the code has never seen is next.",
         skills: ["AI Agents", "Python", "Gemini API", "Three.js", "Next.js", "Supabase"],
         github_url: null,
         featured: true,
@@ -332,9 +332,9 @@ export const workExperiences: WorkExperience[] = [
         slug: "zettapola",
         role: "Lead Full-Stack & AI Developer (Project-Based)",
         company: "ZettaPola",
-        period: "July 2026 – Present",
+        period: "Since July 2026 · On hold",
         summary:
-            "Designed, built, and operate ZettaPola, a curation platform and automation service for prompt engineering and modern web infrastructure, built to make digital marketing of local MSME products more efficient and to manage affiliate content.",
+            "Designed and built ZettaPola (now on hold), a curation platform and automation service for prompt engineering and modern web infrastructure, built to make digital marketing of local MSME products more efficient and to manage affiliate content.",
         groups: [
             {
                 category: "Backend & AI Systems",
@@ -353,8 +353,8 @@ export const workExperiences: WorkExperience[] = [
             {
                 category: "Operations & Infrastructure",
                 points: [
-                    "Set ongoing content curation targets and manage platform operations, including registering the .my.id domain and integrating an official email service at zettapola@gmail.com.",
-                    "Manage the source code with Git and GitHub, applying privacy and security policies before deployment to production.",
+                    "Set content curation targets and managed platform operations, including registering the .my.id domain and integrating an official email service at zettapola@gmail.com.",
+                    "Managed the source code with Git and GitHub, applying privacy and security policies before deployment to production.",
                 ],
             },
         ],

@@ -25,7 +25,7 @@ const stories = [
             ],
             [
                 "The hardest part",
-                "Making it automatic without letting it lie. I planted 20 wrong sentences, and my first check caught 10. It found every invented number, but it missed real numbers used for the wrong country or year. I have added checks for that, and a new test is next.",
+                "Making it automatic without letting it lie. In a test with 20 wrong sentences, my first check caught 10. It found every invented number, but it missed real numbers used for the wrong country or year. I have added checks for that, and a new test is next.",
             ],
             [
                 "The result",
