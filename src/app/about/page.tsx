@@ -395,7 +395,7 @@ export default function AboutPage() {
                             </p>
                             <p style={{ margin: "0 0 12px" }}>
                                 I recently completed my degree in Information Systems at President University with a
-                                final GPA of 3.49. Alongside that, I&apos;m building a software house with a clear goal:
+                                final GPA of 3.49. I also started ZettaPola, which is on hold for now, with a clear goal:
                                 making capable technology accessible to organizations that don&apos;t typically have the
                                 budget for enterprise solutions.
                             </p>
