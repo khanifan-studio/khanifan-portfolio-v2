@@ -72,7 +72,7 @@ export const projects: Project[] = [
         description:
             "Developed to monitor regions with high frequency of disease cases. EDA showed most identified diseases were respiratory-related, leading to a data mining process to determine contributing factors. Integrated the project API with external sources for real-time updates, fetched every 15 minutes.",
         skills: ["EDA", "Data Mining", "API Integration", "Python", "Data Science"],
-        github_url: "https://github.com/khanifan-studio/Early-Warning-Medical-Project",
+        github_url: null,
         featured: true,
     },
     {
@@ -96,9 +96,9 @@ export const projects: Project[] = [
         organization: "President University",
         period: "May 2025 – Jul 2025",
         domain: "data-science",
-        summary: "ML model predicting academic performance with tailored learning recommendations, 90% accuracy.",
+        summary: "My first ML project: a grade classifier with learning recommendations, and a lesson in data leakage.",
         description:
-            "Built a machine learning model to predict students academic performance and provide tailored learning recommendations. Achieved 90% accuracy after preprocessing with One-Hot Encoding and MinMax Scaling.",
+            "Built a machine learning model to predict students academic performance and provide tailored learning recommendations. The first version reported 90% accuracy, but a later review found data leakage: the inputs included the exam and total scores that determine the grade. Without any score columns, the same model reaches only 16%, compared with 46% for always guessing the most common grade. The original result is therefore not a measure of real predictive power.",
         skills: ["Scikit-learn", "EDA", "One-Hot Encoding", "MinMax Scaling", "Classification"],
         github_url: "https://github.com/khanifan-studio/Student-Performance-Classification",
         featured: false,
