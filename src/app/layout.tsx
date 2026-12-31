@@ -7,19 +7,19 @@ import "./globals.css";
 export const metadata: Metadata = {
     metadataBase: new URL(siteUrl),
     title: { default: "Khanifan's Portfolio", template: "%s | Khanifan" },
-    description: "AI Engineering, Machine Learning, and Computer Vision portfolio of Khanifan.",
+    description: "From my first Hello World to a lab of AI agents: projects, mistakes and what I learned.",
     openGraph: {
         type: "website",
         url: siteUrl,
         siteName,
-        title: "Khanifan's Portfolio",
-        description: "AI Engineering, Machine Learning, and Computer Vision portfolio of Khanifan.",
+        title: "Khanifan: I build AI. Then I check if it lies.",
+        description: "From my first Hello World to a lab of AI agents: projects, mistakes and what I learned.",
         locale: "en_US",
     },
     twitter: {
         card: "summary_large_image",
-        title: "Khanifan's Portfolio",
-        description: "AI Engineering, Machine Learning, and Computer Vision portfolio of Khanifan.",
+        title: "Khanifan: I build AI. Then I check if it lies.",
+        description: "From my first Hello World to a lab of AI agents: projects, mistakes and what I learned.",
     },
 };
 
