@@ -1,0 +1,11 @@
+.story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 2.5rem 5rem; margin-top: clamp(3rem, 7vw, 5.5rem); align-items: start; }
+.story img { width: 100%; height: auto; border-radius: 16px; }
+.story p { max-width: 58ch; margin-bottom: 1.35rem; }
+.story .lead { font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.4; }
+.thanks { padding-top: clamp(4.5rem, 10vw, 8rem); padding-bottom: clamp(4.5rem, 10vw, 8rem); }
+.thanks p { margin-top: 1.25rem; font-size: 1.35rem; line-height: 1.5; max-width: 46ch; }
+.skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 3rem; margin-top: 2rem; padding-top: 2rem; border-top: 2px solid var(--line); }
+.skills h3 { font-size: 1.5rem; margin-bottom: .6rem; }
+.skills .soft { margin-top: .7rem; color: var(--soft); }
+.next { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 2.5rem; }
+@media (max-width: 760px) { .story, .skills { grid-template-columns: minmax(0, 1fr); } .story img { max-width: 260px; } }

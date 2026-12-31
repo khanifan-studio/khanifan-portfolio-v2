@@ -16,17 +16,18 @@ export default function OpenGraphImage() {
                     height: "100%",
                     display: "flex",
                     flexDirection: "column",
-                    alignItems: "center",
+                    alignItems: "flex-start",
                     justifyContent: "center",
-                    background: "linear-gradient(135deg, #f8f7ff 0%, #f0f4ff 100%)",
+                    padding: "0 90px",
+                    background: "#141b33",
                     fontFamily: "Arial, sans-serif",
                 }}
             >
-                <div style={{ fontSize: 100, fontWeight: 700, color: "#1e1b4b", letterSpacing: "-5px" }}>
-                    Khanifan
+                <div style={{ fontSize: 84, fontWeight: 700, color: "#ffffff", letterSpacing: "-3px" }}>
+                    I build AI. Then I check if it lies.
                 </div>
-                <div style={{ marginTop: 24, fontSize: 36, fontWeight: 500, color: "#6366f1" }}>AI Engineer</div>
-                <div style={{ position: "absolute", bottom: 56, fontSize: 24, color: "#6366f1" }}>
+                <div style={{ marginTop: 24, fontSize: 36, fontWeight: 500, color: "#ffb45e" }}>Khanifan, AI programmer</div>
+                <div style={{ position: "absolute", bottom: 56, left: 90, fontSize: 24, color: "#ffb45e" }}>
                     khanifan.my.id
                 </div>
             </div>

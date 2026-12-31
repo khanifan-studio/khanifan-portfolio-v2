@@ -1,213 +1,104 @@
-"use client";
-import Navbar from "@/components/layout/Navbar";
-import FadeIn from "@/components/ui/FadeIn";
+import Nav from "@/components/site/Nav";
 import { workExperiences } from "@/data";
+import "./experience.css";
 
-const glass = {
-    background: "rgba(255,255,255,0.65)",
-    border: "1px solid rgba(255,255,255,0.9)",
-    backdropFilter: "blur(20px)",
-    WebkitBackdropFilter: "blur(20px)",
-    boxShadow: "0 4px 24px rgba(99,102,241,0.08), 0 1px 0 rgba(255,255,255,0.9) inset",
-} as const;
+// Months since April 2023, until the month in "to" (included)
+const month = (year: number, m: number) => (year - 2023) * 12 + m - 4;
+const NOW = month(2027, 1);
+const bars = [
+    { name: "University", from: month(2023, 9), to: month(2026, 10), study: true },
+    { name: "San Kopi", from: month(2023, 4), to: month(2023, 9) },
+    { name: "Salam Pacific", from: month(2025, 9), to: month(2025, 12) },
+    { name: "Jatiwangi Motor", from: month(2026, 1), to: month(2026, 4) },
+    { name: "ZettaPola", from: month(2026, 7), to: NOW },
+    { name: "Kulink", from: month(2026, 9), to: NOW },
+    { name: "KUPU ID", from: month(2026, 10), to: month(2026, 11) },
+    { name: "Neuram.ai", from: month(2026, 11), to: NOW },
+];
+
+// The part of every job that a job title doesn't show
+const road: Record<string, string> = {
+    "san-kopi": "One phone, one tripod and a live chat full of questions. I also edited videos, and made coffee at weddings.",
+    "salam-pacific": "An internship while I was still a student. Part of it was cleaning Excel files that many people had filled in their own way.",
+    "jatiwangi-motor": "Two interns, and a workshop that wrote everything by hand. We built the app, installed it there, and tested it with the people who had to use it.",
+    zettapola: "I built my own platform next to my studies. It is on hold now, and I still learned how to run something from start to end.",
+    kulink: "I became CTO before I finished my degree. Most of the AI is still in development, so there is a lot of road left.",
+    "kupu-id": "I was already a CTO, and I still took a job drawing boxes around traffic lights, one video frame after another. AI starts with this work.",
+    neuram: "I started here one month after I completed my degree. Everything above this line is how I got here.",
+};
 
 export default function ExperiencePage() {
+    const jobs = [...workExperiences].reverse().sort((a, b) => order(a.slug) - order(b.slug));
     return (
-        <div style={{ position: "relative", minHeight: "100vh" }}>
-            <Navbar />
-            <main
-                style={{
-                    position: "relative",
-                    zIndex: 10,
-                    maxWidth: 1024,
-                    margin: "0 auto",
-                    padding: "7rem 1.5rem 5rem",
-                }}
-            >
-                <FadeIn delay={0}>
-                    <div style={{ marginBottom: "2.5rem" }}>
-                        <p
-                            style={{
-                                fontSize: 10,
-                                textTransform: "uppercase",
-                                letterSpacing: "0.08em",
-                                color: "#9ca3af",
-                                marginBottom: 8,
-                            }}
-                        >
-                            Career
-                        </p>
-                        <h1
-                            style={{
-                                fontSize: "clamp(2rem,5vw,3rem)",
-                                fontWeight: 700,
-                                color: "#1e1b4b",
-                                margin: "0 0 8px",
-                                letterSpacing: "-0.03em",
-                            }}
-                        >
-                            Work Experience
-                        </h1>
-                        <p style={{ fontSize: 13, color: "#9ca3af" }}>
-                            {workExperiences.length} {workExperiences.length === 1 ? "role" : "roles"}
-                        </p>
+        <>
+            <Nav />
+            <main>
+                <header className="wrap intro">
+                    <h1>The road here was not short</h1>
+                    <p>
+                        A job title only shows where I am now. This page shows how I got here. Almost every job on it happened
+                        while I was still a student.
+                    </p>
+                </header>
+
+                <figure className="wrap months">
+                    <ul style={{ "--all": NOW + 1 } as React.CSSProperties}>
+                        {bars.map(bar => (
+                            <li key={bar.name} data-study={bar.study ? "" : undefined}>
+                                <span>{bar.name}</span>
+                                <i style={{ gridColumn: `${bar.from + 2} / ${bar.to + 3}` }} />
+                            </li>
+                        ))}
+                    </ul>
+                    <div className="years" aria-hidden="true">
+                        <span>2023</span>
+                        <span>2024</span>
+                        <span>2025</span>
+                        <span>2026</span>
                     </div>
-                </FadeIn>
+                    <figcaption>
+                        My busiest month was October 2026: Kulink, ZettaPola, KUPU ID and the end of my degree, all at the same
+                        time.
+                    </figcaption>
+                </figure>
 
-                <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-                    {workExperiences.map((experience, index) => (
-                        <FadeIn key={experience.slug} delay={0.08 + index * 0.06}>
-                            <article
-                                style={{
-                                    ...glass,
-                                    borderRadius: 20,
-                                    padding: "clamp(1.25rem, 4vw, 2rem)",
-                                    minWidth: 0,
-                                }}
-                            >
-                                <div
-                                    style={{
-                                        display: "grid",
-                                        gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
-                                        alignItems: "start",
-                                        gap: "12px 20px",
-                                        marginBottom: 20,
-                                    }}
-                                >
-                                    <div style={{ minWidth: 0 }}>
-                                        <h2
-                                            style={{
-                                                fontSize: "clamp(1.15rem, 3vw, 1.4rem)",
-                                                fontWeight: 700,
-                                                color: "#1e1b4b",
-                                                lineHeight: 1.35,
-                                                letterSpacing: "-0.02em",
-                                                overflowWrap: "anywhere",
-                                                margin: "0 0 10px",
-                                            }}
-                                        >
-                                            {experience.role}
-                                        </h2>
-                                        <span
-                                            style={{
-                                                display: "inline-flex",
-                                                alignItems: "center",
-                                                border: "1px solid rgba(99,102,241,0.2)",
-                                                background: "rgba(99,102,241,0.06)",
-                                                borderRadius: 999,
-                                                padding: "4px 12px",
-                                                fontSize: 12,
-                                                fontWeight: 500,
-                                                color: "#6366f1",
-                                            }}
-                                        >
-                                            {experience.company}
-                                        </span>
-                                    </div>
-                                    <div style={{ textAlign: "right" }}>
-                                        <p
-                                            style={{
-                                                fontSize: 12,
-                                                color: "#9ca3af",
-                                                margin: 0,
-                                            }}
-                                        >
-                                            {experience.period}
-                                        </p>
-                                        {experience.location && (
-                                            <p
-                                                style={{
-                                                    fontSize: 12,
-                                                    color: "#9ca3af",
-                                                    margin: "4px 0 0",
-                                                }}
-                                            >
-                                                {experience.location}
-                                            </p>
-                                        )}
-                                    </div>
-                                </div>
-
-                                <p
-                                    style={{
-                                        fontSize: 13,
-                                        lineHeight: 1.75,
-                                        color: "#4b5563",
-                                        margin: "0 0 24px",
-                                    }}
-                                >
-                                    {experience.summary}
-                                </p>
-
-                                <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-                                    {experience.groups.map(group => (
-                                        <section key={group.category}>
-                                            <h3
-                                                style={{
-                                                    fontSize: 10,
-                                                    fontWeight: 600,
-                                                    textTransform: "uppercase",
-                                                    letterSpacing: "0.08em",
-                                                    color: "#9ca3af",
-                                                    margin: "0 0 8px",
-                                                }}
-                                            >
-                                                {group.category}
-                                            </h3>
-                                            <ul
-                                                style={{
-                                                    paddingLeft: 18,
-                                                    margin: 0,
-                                                    color: "#4b5563",
-                                                }}
-                                            >
-                                                {group.points.map(point => (
-                                                    <li
-                                                        key={point}
-                                                        style={{
-                                                            fontSize: 13,
-                                                            lineHeight: 1.7,
-                                                            marginBottom: 6,
-                                                        }}
-                                                    >
-                                                        {point}
-                                                    </li>
+                <ol className="wrap jobs">
+                    {jobs.map(job => (
+                        <li key={job.slug} id={job.slug}>
+                            <div>
+                                <time>{job.period}</time>
+                                <p>{job.location}</p>
+                            </div>
+                            <div>
+                                <h2>{job.company}</h2>
+                                <b>{job.role}</b>
+                                <p className="road">{road[job.slug]}</p>
+                                {job.groups.length > 0 ? (
+                                    <details>
+                                        <summary>What I did there</summary>
+                                        <p>{job.summary}</p>
+                                        <ul>
+                                            {job.groups
+                                                .flatMap(group => group.points)
+                                                .map(point => (
+                                                    <li key={point}>{point}</li>
                                                 ))}
-                                            </ul>
-                                        </section>
-                                    ))}
-                                </div>
-
-                                <div
-                                    style={{
-                                        display: "flex",
-                                        flexWrap: "wrap",
-                                        gap: 8,
-                                        marginTop: 24,
-                                    }}
-                                >
-                                    {experience.skills.map(skill => (
-                                        <span
-                                            key={skill}
-                                            style={{
-                                                border: "1px solid rgba(99,102,241,0.15)",
-                                                background: "rgba(99,102,241,0.05)",
-                                                borderRadius: 999,
-                                                padding: "5px 10px",
-                                                fontSize: 11,
-                                                color: "#6366f1",
-                                                overflowWrap: "anywhere",
-                                            }}
-                                        >
-                                            {skill}
-                                        </span>
-                                    ))}
-                                </div>
-                            </article>
-                        </FadeIn>
+                                        </ul>
+                                    </details>
+                                ) : (
+                                    <p>{job.summary}</p>
+                                )}
+                            </div>
+                        </li>
                     ))}
-                </div>
+                </ol>
             </main>
-        </div>
+        </>
     );
+}
+
+const ORDER = ["san-kopi", "salam-pacific", "jatiwangi-motor", "zettapola", "kulink", "kupu-id", "neuram"];
+function order(slug: string) {
+    const at = ORDER.indexOf(slug);
+    return at < 0 ? ORDER.length : at;
 }

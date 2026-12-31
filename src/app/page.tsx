@@ -1,197 +1,101 @@
 import Image from "next/image";
 import Link from "next/link";
-import Navbar from "@/components/layout/Navbar";
-import { workExperiences } from "@/data";
+import Nav from "@/components/site/Nav";
 import "./home.css";
 
-const agents = [
-    ["Finder", "Finds a topic and downloads real data"],
-    ["Analyst", "Calculates the facts with Python, not AI"],
-    ["Writer", "Writes the script, then code checks its numbers"],
-    ["Voice", "Records the voices"],
-    ["Khanifan", "That's me. I check it before it goes on"],
-    ["Render", "Films the video in the 3D office"],
-];
-
-const stories = [
+const work = [
     {
-        title: "KHANIFAN LAB",
-        meta: "Private project, December 2026 to now",
+        name: "KHANIFAN LAB",
         href: "/projects/khanifan-lab",
-        parts: [
-            [
-                "Why I built it",
-                "I kept seeing courses that promise easy money with a laptop and TikTok. I didn't want to buy a promise. I wanted to build the system myself and see if I improve day after day.",
-            ],
-            [
-                "The hardest part",
-                "Making it automatic without letting it lie. In a test with 20 wrong sentences, my first check caught 10. It found every invented number, but it missed real numbers used for the wrong country or year. I have added checks for that, and a new test is next.",
-            ],
-            [
-                "The result",
-                "Three videos in about two to three hours, and time to plan two weeks ahead. I also found a new hobby.",
-            ],
-        ],
-        link: { href: "https://www.tiktok.com/@khanifannnn", label: "Watch the videos on TikTok" },
+        text: "Agents that turn World Bank data into short videos. Python calculates every fact, and code stops a script when a number is wrong. It is private, but the videos are on TikTok.",
+        year: "2026",
     },
     {
-        title: "Traffic analysis in Aceh",
-        meta: "Capstone with the Department of Transportation of Central Aceh, 2026",
+        name: "Traffic in Aceh",
         href: "/projects/smart-traffic-management-system",
-        parts: [
-            ["The problem", "Takengon and Lake Laut Tawar are tourist areas, and traffic policy there needs evidence."],
-            [
-                "What I built",
-                "A prototype that counts vehicles in video and estimates how dense the traffic is, with YOLOv8 and OpenCV. The numbers go to dashboards backed by PostgreSQL.",
-            ],
-            ["The result", "The prototype was handed over to the department."],
-        ],
+        text: "A prototype that counts vehicles in video for a tourist area. I handed it over to the Department of Transportation of Central Aceh.",
+        year: "2026",
     },
     {
-        title: "Jatiwangi Motor",
-        meta: "IT internship, January to April 2026",
+        name: "Jatiwangi Motor",
         href: "/experience",
-        parts: [
-            ["The problem", "The workshop recorded its purchases and sales by hand."],
-            [
-                "What we built",
-                "Another intern and I built an internal web app for purchasing, inventory, finance and the cashier, with Python, Django and React.",
-            ],
-            [
-                "The result",
-                "The owner and technicians who did this work before tested it. They can see what to restock and what sells most.",
-            ],
-        ],
+        text: "A workshop recorded everything by hand. Another intern and I built an app for its purchases, stock, sales and money.",
+        year: "2026",
     },
 ];
 
 export default function Home() {
     return (
         <div className="home">
-            <Navbar />
-            <main>
-                <section className="hero">
-                    <h1>I build AI for real work.</h1>
+            <header className="top">
+                <Nav night />
+                <div className="say">
+                    <h1>I build AI. Then I check if it lies.</h1>
                     <p>
-                        I&apos;m Khanifan, an AI engineer in Indonesia. I built a traffic-counting prototype for
-                        a transport department in Aceh, and a 3D office where AI agents make my data videos.
+                        I&apos;m an AI programmer in Indonesia. This is my lab at night: the agents are asleep, and I&apos;m
+                        still checking their numbers.
                     </p>
-                    <div className="actions">
-                        <a className="button" href="#work">
-                            See my work
-                        </a>
-                        <a className="text-link" href="mailto:khanifan.mail@gmail.com">
-                            Email me
-                        </a>
-                    </div>
-                </section>
+                </div>
+                <Image
+                    src="/images/khanifan-lab-night.jpg"
+                    alt="My 3D lab at night. Five agents sleep at their desks, and my character works under a lamp."
+                    width={1800}
+                    height={1080}
+                    priority
+                    sizes="(max-width: 1500px) 100vw, 1500px"
+                />
+            </header>
 
-                <figure className="lab">
-                    <div className="lab-stage">
-                        <Image
-                            src="/images/khanifan-lab.jpg"
-                            alt="A 3D office with six cartoon agents at their desks"
-                            fill
-                            priority
-                            sizes="(max-width: 1120px) 100vw, 1080px"
-                        />
-                    </div>
-                    <ol className="lab-agents">
-                        {agents.map(([name, does]) => (
-                            <li key={name}>
-                                <b>{name}</b>
-                                <span>{does}</span>
-                            </li>
-                        ))}
-                    </ol>
-                    <figcaption>
-                        KHANIFAN LAB, the 3D office I created for my own work. It is private, so this is a picture of it.
-                    </figcaption>
-                </figure>
-
+            <main>
                 <section id="work">
-                    <h2>Three projects, and what I learned</h2>
-                    {stories.map(story => (
-                        <article className="story" key={story.title}>
-                            <header>
-                                <h3>{story.title}</h3>
-                                <p>{story.meta}</p>
-                                <Link className="text-link" href={story.href}>
-                                    Read more<span className="sr-only"> about {story.title}</span>
+                    <h2>Work</h2>
+                    <ul className="work">
+                        {work.map(item => (
+                            <li key={item.name}>
+                                <Link href={item.href}>
+                                    <h3>{item.name}</h3>
+                                    <p>{item.text}</p>
+                                    <span>{item.year}</span>
                                 </Link>
-                                {story.link && (
-                                    <a className="text-link" href={story.link.href} target="_blank" rel="noopener noreferrer">
-                                        {story.link.label}
-                                    </a>
-                                )}
-                            </header>
-                            <dl>
-                                {story.parts.map(([name, text]) => (
-                                    <div key={name}>
-                                        <dt>{name}</dt>
-                                        <dd>{text}</dd>
-                                    </div>
-                                ))}
-                            </dl>
-                        </article>
-                    ))}
-                    <Link className="text-link" href="/projects">
-                        See all projects
-                    </Link>
-                </section>
-
-                <section>
-                    <h2>Experience</h2>
-                    <ul className="jobs">
-                        {workExperiences.map(job => (
-                            <li key={job.slug}>
-                                <b>{job.role}</b>
-                                <span>{job.company}</span>
-                                <span className="when">{job.period}</span>
                             </li>
                         ))}
                     </ul>
-                    <Link className="text-link" href="/experience">
-                        See what I did in each role
-                    </Link>
                 </section>
 
-                <section className="about">
-                    <Image src="/images/profile.jpg" alt="Khanifan" width={200} height={240} />
+                <section id="writing" className="post">
+                    <div>
+                        <h2>My model had 90% accuracy, and it was wrong</h2>
+                        <p>
+                            My first model predicted student grades. It looked great, because the answer was hidden in its
+                            input. When I took the scores away, it did worse than always guessing the same grade.
+                        </p>
+                        <p className="soon">First post, coming soon</p>
+                    </div>
+                    <dl aria-label="Accuracy of the model">
+                        <div>
+                            <dt>With the scores</dt>
+                            <dd style={{ "--v": "90%" } as React.CSSProperties}>90%</dd>
+                        </div>
+                        <div>
+                            <dt>Always guessing C</dt>
+                            <dd style={{ "--v": "46%" } as React.CSSProperties}>46%</dd>
+                        </div>
+                        <div data-hot="">
+                            <dt>Without the scores</dt>
+                            <dd style={{ "--v": "16%" } as React.CSSProperties}>16%</dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <section className="life">
+                    <Image src="/images/profile.jpg" alt="Khanifan" width={220} height={264} />
                     <div>
                         <h2>Before AI, I sold coffee</h2>
                         <p>
-                            In 2023 I hosted live sales on TikTok for San Kopi, a coffee business in Takengon. With a phone
-                            and a tripod, I sold about 2 kg of coffee a day and answered questions from the chat.
+                            In 2023 I sold about 2 kg of coffee a day on TikTok Live, with a phone and a tripod. Now I work
+                            at Neuram.ai and Kulink, and I start my master&apos;s in January 2027.
                         </p>
-                        <p>
-                            The same year, I started Information Systems at President University, and later moved into AI. I still care about
-                            the same thing: does it work for the person on the other side of the screen?
-                        </p>
-                        <Link className="text-link" href="/about">
-                            More about me
-                        </Link>
-                    </div>
-                </section>
-
-                <section className="contact" id="contact">
-                    <h2>Have a problem AI could help with?</h2>
-                    <p>Tell me what you do by hand today. Simple words are fine.</p>
-                    <div className="actions">
-                        <a className="button" href="mailto:khanifan.mail@gmail.com">
-                            khanifan.mail@gmail.com
-                        </a>
-                        <a className="text-link" href="https://github.com/khanifan-studio" target="_blank" rel="noopener noreferrer">
-                            GitHub
-                        </a>
-                        <a
-                            className="text-link"
-                            href="https://www.linkedin.com/in/khanifan-khanifan-5a4b23264/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            LinkedIn
-                        </a>
+                        <Link href="/experience">See my experience</Link>
                     </div>
                 </section>
             </main>
