@@ -298,6 +298,17 @@ export const certifications: Certification[] = [
 
 export const workExperiences: WorkExperience[] = [
     {
+        slug: "neuram",
+        role: "AI Programmer",
+        company: "Neuram.ai",
+        period: "November 2026 – Present",
+        location: "Jakarta, Indonesia · On Site",
+        summary:
+            "Develop AI solutions for business clients at a company focused on generative AI. Project details are confidential.",
+        groups: [],
+        skills: ["AI Development", "Problem Solving"],
+    },
+    {
         slug: "kulink",
         role: "Chief Technology Officer (CTO)",
         company: "CV. KULINKINDONESIA",
