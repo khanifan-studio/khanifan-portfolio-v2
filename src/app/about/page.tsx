@@ -76,7 +76,7 @@ const timeline = [
         after: "The capstone with the Department of Transportation of Central Aceh changed that. I led the development of a real-time traffic analysis prototype for the Takengon and Lake Laut Tawar tourist areas, implementing a YOLOv8 object detection model integrated into an OpenCV video pipeline for vehicle counting and traffic density estimation. The output fed into PostgreSQL-backed dashboards built to support traffic management decisions in those areas, and I handed the prototype over to the department. It was the first project where the audience wasn't a professor or a manager, but people making decisions that affect a whole region.",
     },
     {
-        year: "2026",
+        year: "Oct 2026",
         title: "Graduated with a final GPA of 3.49",
         before: "Through most of this, I was still a student first and an engineer second.",
         after: "I finished my degree with a final GPA of 3.49, but the bigger shift was in priorities, not the number itself. Every project on this timeline happened alongside coursework, not instead of it, which meant a lot of late nights balancing both. Now that the degree is done, I'm putting full focus into the software house and treating AI engineering as an actual career to build, not a student project with a deadline attached to it.",
